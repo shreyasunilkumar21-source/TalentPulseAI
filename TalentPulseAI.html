@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentPulse — Student Talent Prediction &amp; Dataset Website</title>
+  <style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-subtle: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #eff6ff;
+  --accent: #0f766e;
+  --danger: #dc2626;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* Header */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 14px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1d4ed8, #0d9488);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.header-metrics {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.metric-pill {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.metric-pill.accent {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 0;
+}
+
+.nav-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav-tab:hover {
+  color: var(--text);
+}
+
+.nav-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Main */
+.main-content {
+  padding-top: 22px;
+  padding-bottom: 42px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-header h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.15rem;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.small-text {
+  font-size: 0.8rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* Predictor Layout */
+.predictor-grid {
+  display: grid;
+  grid-template-columns: minmax(380px, 1.05fr) minmax(400px, 1.2fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.preset-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lookup-bar {
+  display: flex;
+  gap: 10px;
+  background: var(--surface-subtle);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.identity-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.req {
+  color: var(--danger);
+}
+
+.input-control {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.9rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toggle-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Domain Sliders */
+.domain-sliders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.domain-slider-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  background: #fafcff;
+}
+
+.domain-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 8px;
+}
+
+.domain-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.domain-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.score-val-badge {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.subskill-list {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.subskill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subskill-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+
+.achievement-field {
+  margin-bottom: 14px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 15px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-lg {
+  padding: 11px 18px;
+  font-size: 0.94rem;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: #0f172a;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background: #1e293b;
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--surface-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+}
+
+/* Empty & Result Panel */
+.empty-state {
+  text-align: center;
+  padding: 58px 24px;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.student-meta-line {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.reg-badge {
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.03em;
+}
+
+.class-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.report-name {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.talent-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.talent-card {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+}
+
+.primary-card {
+  background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+  border-color: #bfdbfe;
+}
+
+.secondary-card {
+  background: var(--surface-subtle);
+}
+
+.talent-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.talent-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.15rem;
+}
+
+.confidence-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.confidence-pill,
+.score-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.summary-callout {
+  background: #f8fafc;
+  border-left: 4px solid var(--primary);
+  padding: 10px 14px;
+  margin: 0 0 16px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+}
+
+.visuals-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.radar-box,
+.prob-box,
+.sub-box,
+.recommendations-box,
+.peers-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+}
+
+.box-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.box-title h4,
+.sub-box h4,
+.recommendations-box h4,
+.peers-box h4 {
+  margin: 0 0 8px 0;
+  font-size: 0.92rem;
+}
+
+.box-title h4 {
+  margin-bottom: 0;
+}
+
+.legend-inline {
+  display: flex;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 3px;
+}
+
+.student-dot {
+  background: #2563eb;
+}
+
+.class-dot {
+  background: #94a3b8;
+}
+
+.svg-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.prob-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prob-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+.prob-track {
+  height: 9px;
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.prob-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.insights-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pill-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  padding: 6px 10px;
+  background: var(--surface-subtle);
+  border-radius: 8px;
+  gap: 8px;
+}
+
+.recommendations-box {
+  margin-bottom: 14px;
+}
+
+.rec-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.rec-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.peers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.peer-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  background: #fafcff;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.peer-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.peer-card strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.peer-card small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.toast {
+  margin-top: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* Directory Table */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.count-badge {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table th {
+  background: var(--surface-subtle);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.data-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.talent-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+/* Talent Datasets Tab */
+.datasets-header {
+  margin-bottom: 18px;
+}
+
+.domain-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.domain-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.domain-pill-btn.active {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+
+.domain-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.stat-tile {
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.stat-tile span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.stat-tile strong {
+  font-size: 1.15rem;
+}
+
+/* Batch & Model Tab */
+.batch-model-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.batch-upload-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #fafcff;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.batch-summary-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.model-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.weight-group {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.weight-group:last-child {
+  border-bottom: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Responsive */
+@media (max-width: 1060px) {
+  .predictor-grid,
+  .domain-detail-grid,
+  .batch-model-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .identity-grid,
+  .domain-sliders,
+  .visuals-split,
+  .insights-split,
+  .talent-hero,
+  .rec-columns,
+  .peers-grid,
+  .filter-bar,
+  .model-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print */
+@media print {
+  .topbar,
+  .form-card,
+  .report-actions,
+  .footer {
+    display: none !important;
+  }
+  .predictor-grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TP</div>
+        <div>
+          <h1 class="brand-title">TalentPulse</h1>
+          <p class="brand-subtitle">Student Talent Prediction &amp; Multi-Domain Datasets</p>
+        </div>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-pill">
+          <span class="metric-label">Dataset</span>
+          <strong id="kpi-total-students">60 Students</strong>
+        </div>
+        <div class="metric-pill">
+          <span class="metric-label">Talent Domains</span>
+          <strong>6 Datasets</strong>
+        </div>
+        <div class="metric-pill accent">
+          <span class="metric-label">ML Train / CV</span>
+          <strong id="kpi-cv-acc">100% / 93.3%</strong>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs container" role="tablist" aria-label="Primary Sections">
+      <button class="nav-tab active" data-tab="predictor" role="tab" aria-selected="true">Talent Predictor</button>
+      <button class="nav-tab" data-tab="directory" role="tab" aria-selected="false">Student Dataset</button>
+      <button class="nav-tab" data-tab="datasets" role="tab" aria-selected="false">Talent Datasets (6 Domains)</button>
+      <button class="nav-tab" data-tab="batch-model" role="tab" aria-selected="false">Batch Predict &amp; ML Model</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <section id="tab-predictor" class="tab-panel active">
+      <div class="predictor-grid">
+        <div class="card form-card">
+          <div class="card-header">
+            <div>
+              <h2>Student Profile &amp; Assessment</h2>
+              <p class="muted">Enter student Name, Class, and Register Number with scores across all talent domains, or load a student from the dataset.</p>
+            </div>
+            <div class="preset-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-sample-tech">Sample Tech</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-sample-arts">Sample Arts</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-form">Reset</button>
+            </div>
+          </div>
+
+          <div class="lookup-bar">
+            <select id="lookup-reg-select" class="input-control">
+              <option value="">Load existing student from dataset...</option>
+            </select>
+            <button type="button" id="btn-load-student" class="btn btn-secondary">Load Profile</button>
+          </div>
+
+          <form id="predict-form" novalidate>
+            <div class="identity-grid">
+              <div class="field">
+                <label for="student-name">Student Name <span class="req">*</span></label>
+                <input type="text" id="student-name" class="input-control" placeholder="e.g., Ananya Iyer" required />
+              </div>
+              <div class="field">
+                <label for="student-class">Class / Grade <span class="req">*</span></label>
+                <input type="text" id="student-class" list="class-suggestions" class="input-control" placeholder="e.g., Grade 10-A" required />
+                <datalist id="class-suggestions">
+                  <option value="Grade 9-A"></option><option value="Grade 9-B"></option>
+                  <option value="Grade 10-A"></option><option value="Grade 10-B"></option>
+                  <option value="Grade 11-A"></option><option value="Grade 11-B"></option>
+                  <option value="Grade 12-A"></option><option value="Grade 12-B"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="student-reg">Register Number <span class="req">*</span></label>
+                <input type="text" id="student-reg" class="input-control" placeholder="e.g., REG-2026-061" required />
+              </div>
+            </div>
+
+            <div class="section-divider">
+              <span>Talent Domain Scores (0 – 100)</span>
+              <label class="toggle-inline">
+                <input type="checkbox" id="toggle-detailed-skills" />
+                <span>Show all 18 sub-skill sliders</span>
+              </label>
+            </div>
+
+            <div id="domain-sliders-container" class="domain-sliders"></div>
+
+            <div class="field achievement-field">
+              <label for="student-achievements">Notable Achievements / Notes (optional)</label>
+              <input type="text" id="student-achievements" class="input-control" placeholder="e.g., Inter-school coding finalist, district sprint medalist" />
+            </div>
+
+            <div id="form-error" class="alert-error hidden" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Predict Student Talents</button>
+              <button type="button" class="btn btn-outline btn-lg" id="btn-save-predict">Predict &amp; Save to Dataset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card results-card">
+          <div id="results-empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">◎</div>
+            <h3>Ready to Predict Student Talents</h3>
+            <p class="muted">Enter a student's Name, Class, and Register Number on the left to generate their multi-domain talent prediction report.</p>
+          </div>
+
+          <div id="results-content" class="hidden">
+            <div class="report-header">
+              <div>
+                <div class="student-meta-line">
+                  <span class="reg-badge" id="res-reg"></span>
+                  <span class="class-badge" id="res-class"></span>
+                </div>
+                <h2 id="res-name" class="report-name"></h2>
+              </div>
+              <div class="report-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-print-report">Print Report</button>
+              </div>
+            </div>
+
+            <div class="talent-hero">
+              <div class="talent-card primary-card">
+                <span class="talent-kicker">Primary Predicted Talent</span>
+                <h3 id="res-primary-talent">—</h3>
+                <div class="confidence-row">
+                  <span id="res-confidence" class="confidence-pill"></span>
+                  <span id="res-primary-score" class="score-pill"></span>
+                </div>
+              </div>
+              <div class="talent-card secondary-card">
+                <span class="talent-kicker">Secondary Talent</span>
+                <h3 id="res-secondary-talent">—</h3>
+                <p id="res-secondary-note" class="muted small-text"></p>
+              </div>
+            </div>
+
+            <p id="res-summary" class="summary-callout"></p>
+
+            <div class="visuals-split">
+              <div class="radar-box">
+                <div class="box-title">
+                  <h4>Multi-Domain Talent Radar</h4>
+                  <div class="legend-inline">
+                    <span><i class="dot student-dot"></i> Student</span>
+                    <span><i class="dot class-dot"></i> Class Avg</span>
+                  </div>
+                </div>
+                <div id="radar-chart-container" class="svg-wrap"></div>
+              </div>
+              <div class="prob-box">
+                <div class="box-title">
+                  <h4>Predicted Talent Probabilities</h4>
+                  <span class="muted small-text">Score &amp; Percentile</span>
+                </div>
+                <div id="probability-bars" class="prob-bars"></div>
+              </div>
+            </div>
+
+            <div class="insights-split">
+              <div class="sub-box">
+                <h4>Top Skill Strengths</h4>
+                <ul id="res-strengths" class="pill-list"></ul>
+              </div>
+              <div class="sub-box">
+                <h4>Growth Opportunities</h4>
+                <ul id="res-growth" class="pill-list"></ul>
+              </div>
+            </div>
+
+            <div class="recommendations-box">
+              <h4>Recommended Enrichment Tracks &amp; Pathways</h4>
+              <div class="rec-columns">
+                <div><span class="rec-label">Clubs &amp; Academies</span><div id="rec-clubs" class="tag-group"></div></div>
+                <div><span class="rec-label">Competitions</span><div id="rec-competitions" class="tag-group"></div></div>
+                <div><span class="rec-label">Career Pathways</span><div id="rec-careers" class="tag-group"></div></div>
+              </div>
+            </div>
+
+            <div class="peers-box">
+              <h4>Most Similar Students in Dataset</h4>
+              <div id="res-peers" class="peers-grid"></div>
+            </div>
+
+            <div id="save-toast" class="toast hidden" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-directory" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Student Records Dataset</h2>
+            <p class="muted">Browse all students by Register Number, Name, Class, and talent domain scores. Click any row to load into the predictor.</p>
+          </div>
+          <button type="button" id="btn-export-all-csv" class="btn btn-outline">Export CSV Dataset</button>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="dir-search" class="input-control" placeholder="Search by student name, register number, or class..." />
+          <select id="dir-class-filter" class="input-control"><option value="all">All Classes</option></select>
+          <select id="dir-talent-filter" class="input-control"><option value="all">All Talents</option></select>
+          <span id="dir-count-label" class="muted count-badge">0 students</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Register No.</th><th>Student Name</th><th>Class</th>
+                <th>Academics</th><th>Technical</th><th>Arts</th><th>Sports</th><th>Leadership</th><th>Innovation</th>
+                <th>Predicted Talent</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-datasets" class="tab-panel">
+      <div class="datasets-header card">
+        <div>
+          <h2>Included Talent Domain Datasets</h2>
+          <p class="muted">Explore all 6 core talent datasets — Academics, Technical Skills, Arts &amp; Creative, Sports &amp; Athletics, Leadership &amp; Communication, and Innovation &amp; Strategy.</p>
+        </div>
+        <div id="domain-selector-pills" class="domain-pills"></div>
+      </div>
+      <div id="domain-detail-view" class="domain-detail-grid"></div>
+    </section>
+
+    <section id="tab-batch-model" class="tab-panel">
+      <div class="batch-model-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Batch CSV Talent Prediction</h2>
+              <p class="muted">Upload a CSV with <code>register_number</code>, <code>name</code>, <code>class_name</code>, and domain or sub-skill scores.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-download-template">Download Sample CSV</button>
+          </div>
+          <form id="batch-form" class="batch-upload-box">
+            <input type="file" id="batch-csv-input" accept=".csv" class="file-input" />
+            <button type="submit" class="btn btn-primary">Run Batch Prediction</button>
+          </form>
+          <div id="batch-error" class="alert-error hidden"></div>
+          <div id="batch-results-wrap" class="hidden">
+            <div class="batch-summary-bar">
+              <strong id="batch-count-msg"></strong>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-export-batch">Download Results CSV</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Register No.</th><th>Name</th><th>Class</th><th>Primary Talent</th><th>Confidence</th><th>Secondary Talent</th></tr>
+                </thead>
+                <tbody id="batch-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>ML Prediction Engine Insights</h2>
+              <p class="muted">In-browser Softmax Multinomial Logistic Regression trained live on the student dataset.</p>
+            </div>
+          </div>
+          <div id="model-insights-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>TalentPulse Student Talent Prediction Website — Self-Contained Edition</span>
+  </footer>
+
+  <script>
+    const INITIAL_STUDENTS = [{"register_number": "REG-2026-001", "name": "Aarav Sharma", "class_name": "Grade 9-A", "math_score": 86, "science_score": 96, "language_score": 97, "coding_score": 63, "robotics_hardware_score": 72, "digital_design_score": 69, "visual_arts_score": 40, "music_performing_score": 54, "creative_writing_score": 53, "athletics_stamina_score": 68, "team_sports_score": 63, "agility_reflex_score": 53, "public_speaking_score": 50, "team_leadership_score": 64, "event_organization_score": 57, "entrepreneurship_score": 57, "strategic_games_score": 72, "community_service_score": 61, "primary_talent": "Academics", "secondary_talent": "Technical Skills", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-002", "name": "Ananya Iyer", "class_name": "Grade 9-B", "math_score": 60, "science_score": 67, "language_score": 66, "coding_score": 86, "robotics_hardware_score": 96, "digital_design_score": 82, "visual_arts_score": 69, "music_performing_score": 77, "creative_writing_score": 80, "athletics_stamina_score": 40, "team_sports_score": 41, "agility_reflex_score": 52, "public_speaking_score": 59, "team_leadership_score": 49, "event_organization_score": 56, "entrepreneurship_score": 55, "strategic_games_score": 60, "community_service_score": 55, "primary_talent": "Technical Skills", "secondary_talent": "Arts & Creative", "achievements": "Inter-School Hackathon Winner"}, {"register_number": "REG-2026-003", "name": "Rohan Verma", "class_name": "Grade 10-A", "math_score": 49, "science_score": 51, "language_score": 54, "coding_score": 58, "robotics_hardware_score": 57, "digital_design_score": 56, "visual_arts_score": 92, "music_performing_score": 79, "creative_writing_score": 89, "athletics_stamina_score": 74, "team_sports_score": 77, "agility_reflex_score": 80, "public_speaking_score": 64, "team_leadership_score": 55, "event_organization_score": 54, "entrepreneurship_score": 48, "strategic_games_score": 39, "community_service_score": 40, "primary_talent": "Arts & Creative", "secondary_talent": "Sports & Athletics", "achievements": "Youth Literary Festival Short-Story Winner"}, {"register_number": "REG-2026-004", "name": "Diya Nair", "class_name": "Grade 10-B", "math_score": 49, "science_score": 47, "language_score": 51, "coding_score": 59, "robotics_hardware_score": 62, "digital_design_score": 55, "visual_arts_score": 58, "music_performing_score": 61, "creative_writing_score": 60, "athletics_stamina_score": 94, "team_sports_score": 89, "agility_reflex_score": 91, "public_speaking_score": 74, "team_leadership_score": 76, "event_organization_score": 71, "entrepreneurship_score": 51, "strategic_games_score": 38, "community_service_score": 40, "primary_talent": "Sports & Athletics", "secondary_talent": "Leadership & Communication", "achievements": "Varsity Basketball Team Captain"}, {"register_number": "REG-2026-005", "name": "Kabir Mehta", "class_name": "Grade 11-A", "math_score": 39, "science_score": 50, "language_score": 40, "coding_score": 61, "robotics_hardware_score": 48, "digital_design_score": 56, "visual_arts_score": 53, "music_performing_score": 47, "creative_writing_score": 52, "athletics_stamina_score": 41, "team_sports_score": 58, "agility_reflex_score": 57, "public_speaking_score": 76, "team_leadership_score": 85, "event_organization_score": 81, "entrepreneurship_score": 75, "strategic_games_score": 84, "community_service_score": 73, "primary_talent": "Leadership & Communication", "secondary_talent": "Innovation & Strategy", "achievements": "Head Boy / Student Council President"}, {"register_number": "REG-2026-006", "name": "Sneha Kulkarni", "class_name": "Grade 11-B", "math_score": 72, "science_score": 72, "language_score": 79, "coding_score": 55, "robotics_hardware_score": 64, "digital_design_score": 42, "visual_arts_score": 41, "music_performing_score": 45, "creative_writing_score": 37, "athletics_stamina_score": 56, "team_sports_score": 46, "agility_reflex_score": 50, "public_speaking_score": 69, "team_leadership_score": 79, "event_organization_score": 86, "entrepreneurship_score": 89, "strategic_games_score": 82, "community_service_score": 96, "primary_talent": "Innovation & Strategy", "secondary_talent": "Leadership & Communication", "achievements": "State Inter-School Chess Championship Top 5"}, {"register_number": "REG-2026-007", "name": "Vikramaditya Rao", "class_name": "Grade 12-A", "math_score": 84, "science_score": 83, "language_score": 86, "coding_score": 65, "robotics_hardware_score": 63, "digital_design_score": 56, "visual_arts_score": 68, "music_performing_score": 71, "creative_writing_score": 82, "athletics_stamina_score": 70, "team_sports_score": 58, "agility_reflex_score": 53, "public_speaking_score": 39, "team_leadership_score": 62, "event_organization_score": 38, "entrepreneurship_score": 56, "strategic_games_score": 71, "community_service_score": 66, "primary_talent": "Academics", "secondary_talent": "Arts & Creative", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-008", "name": "Meera Krishnan", "class_name": "Grade 12-B", "math_score": 56, "science_score": 51, "language_score": 60, "coding_score": 76, "robotics_hardware_score": 76, "digital_design_score": 84, "visual_arts_score": 63, "music_performing_score": 61, "creative_writing_score": 64, "athletics_stamina_score": 75, "team_sports_score": 71, "agility_reflex_score": 80, "public_speaking_score": 59, "team_leadership_score": 48, "event_organization_score": 36, "entrepreneurship_score": 63, "strategic_games_score": 64, "community_service_score": 48, "primary_talent": "Technical Skills", "secondary_talent": "Sports & Athletics", "achievements": "Cybersecurity & Competitive Coding Finalist"}, {"register_number": "REG-2026-009", "name": "Aditya Joshi", "class_name": "Grade 9-A", "math_score": 60, "science_score": 39, "language_score": 41, "coding_score": 60, "robotics_hardware_score": 63, "digital_design_score": 61, "visual_arts_score": 90, "music_performing_score": 83, "creative_writing_score": 86, "athletics_stamina_score": 47, "team_sports_score": 40, "agility_reflex_score": 37, "public_speaking_score": 70, "team_leadership_score": 78, "event_organization_score": 64, "entrepreneurship_score": 43, "strategic_games_score": 45, "community_service_score": 55, "primary_talent": "Arts & Creative", "secondary_talent": "Leadership & Communication", "achievements": "State-Level Watercolor & Sketching First Prize"}, {"register_number": "REG-2026-010", "name": "Priya Patel", "class_name": "Grade 9-B", "math_score": 71, "science_score": 59, "language_score": 54, "coding_score": 47, "robotics_hardware_score": 46, "digital_design_score": 36, "visual_arts_score": 49, "music_performing_score": 68, "creative_writing_score": 62, "athletics_stamina_score": 93, "team_sports_score": 86, "agility_reflex_score": 91, "public_speaking_score": 54, "team_leadership_score": 39, "event_organization_score": 39, "entrepreneurship_score": 72, "strategic_games_score": 66, "community_service_score": 69, "primary_talent": "Sports & Athletics", "secondary_talent": "Innovation & Strategy", "achievements": "Regional Swimming & Endurance Medalist"}, {"register_number": "REG-2026-011", "name": "Siddharth Menon", "class_name": "Grade 10-A", "math_score": 81, "science_score": 74, "language_score": 64, "coding_score": 72, "robotics_hardware_score": 45, "digital_design_score": 46, "visual_arts_score": 87, "music_performing_score": 54, "creative_writing_score": 61, "athletics_stamina_score": 61, "team_sports_score": 40, "agility_reflex_score": 46, "public_speaking_score": 96, "team_leadership_score": 92, "event_organization_score": 93, "entrepreneurship_score": 45, "strategic_games_score": 45, "community_service_score": 49, "primary_talent": "Leadership & Communication", "secondary_talent": "Academics", "achievements": "Annual Tech & Cultural Fest Chief Organizer"}, {"register_number": "REG-2026-012", "name": "Ishita Chatterjee", "class_name": "Grade 10-B", "math_score": 49, "science_score": 53, "language_score": 47, "coding_score": 74, "robotics_hardware_score": 73, "digital_design_score": 69, "visual_arts_score": 44, "music_performing_score": 62, "creative_writing_score": 58, "athletics_stamina_score": 48, "team_sports_score": 45, "agility_reflex_score": 64, "public_speaking_score": 49, "team_leadership_score": 31, "event_organization_score": 53, "entrepreneurship_score": 88, "strategic_games_score": 91, "community_service_score": 95, "primary_talent": "Innovation & Strategy", "secondary_talent": "Technical Skills", "achievements": "Young Entrepreneurs Pitch Challenge Winner"}, {"register_number": "REG-2026-013", "name": "Arjun Reddy", "class_name": "Grade 11-A", "math_score": 89, "science_score": 90, "language_score": 89, "coding_score": 68, "robotics_hardware_score": 36, "digital_design_score": 54, "visual_arts_score": 62, "music_performing_score": 56, "creative_writing_score": 45, "athletics_stamina_score": 85, "team_sports_score": 65, "agility_reflex_score": 80, "public_speaking_score": 51, "team_leadership_score": 43, "event_organization_score": 49, "entrepreneurship_score": 71, "strategic_games_score": 81, "community_service_score": 76, "primary_talent": "Academics", "secondary_talent": "Sports & Athletics", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-014", "name": "Kavya Sundaram", "class_name": "Grade 11-B", "math_score": 71, "science_score": 60, "language_score": 63, "coding_score": 89, "robotics_hardware_score": 85, "digital_design_score": 94, "visual_arts_score": 55, "music_performing_score": 47, "creative_writing_score": 58, "athletics_stamina_score": 61, "team_sports_score": 52, "agility_reflex_score": 34, "public_speaking_score": 64, "team_leadership_score": 68, "event_organization_score": 81, "entrepreneurship_score": 57, "strategic_games_score": 55, "community_service_score": 63, "primary_talent": "Technical Skills", "secondary_talent": "Leadership & Communication", "achievements": "Inter-School Hackathon Winner"}, {"register_number": "REG-2026-015", "name": "Nikhil Gupta", "class_name": "Grade 12-A", "math_score": 53, "science_score": 61, "language_score": 67, "coding_score": 39, "robotics_hardware_score": 60, "digital_design_score": 58, "visual_arts_score": 100, "music_performing_score": 81, "creative_writing_score": 89, "athletics_stamina_score": 34, "team_sports_score": 59, "agility_reflex_score": 50, "public_speaking_score": 49, "team_leadership_score": 61, "event_organization_score": 63, "entrepreneurship_score": 81, "strategic_games_score": 82, "community_service_score": 75, "primary_talent": "Arts & Creative", "secondary_talent": "Innovation & Strategy", "achievements": "Classical Vocal & Instrumental Ensemble Lead"}, {"register_number": "REG-2026-016", "name": "Tanvi Deshmukh", "class_name": "Grade 12-B", "math_score": 73, "science_score": 76, "language_score": 79, "coding_score": 54, "robotics_hardware_score": 66, "digital_design_score": 49, "visual_arts_score": 68, "music_performing_score": 73, "creative_writing_score": 67, "athletics_stamina_score": 100, "team_sports_score": 99, "agility_reflex_score": 98, "public_speaking_score": 63, "team_leadership_score": 48, "event_organization_score": 77, "entrepreneurship_score": 61, "strategic_games_score": 71, "community_service_score": 48, "primary_talent": "Sports & Athletics", "secondary_talent": "Academics", "achievements": "Varsity Basketball Team Captain"}, {"register_number": "REG-2026-017", "name": "Rahul Bansal", "class_name": "Grade 9-A", "math_score": 38, "science_score": 45, "language_score": 55, "coding_score": 82, "robotics_hardware_score": 72, "digital_design_score": 66, "visual_arts_score": 61, "music_performing_score": 69, "creative_writing_score": 71, "athletics_stamina_score": 63, "team_sports_score": 69, "agility_reflex_score": 74, "public_speaking_score": 97, "team_leadership_score": 90, "event_organization_score": 93, "entrepreneurship_score": 69, "strategic_games_score": 59, "community_service_score": 67, "primary_talent": "Leadership & Communication", "secondary_talent": "Technical Skills", "achievements": "Peer Mentorship & Literacy Drive Coordinator"}, {"register_number": "REG-2026-018", "name": "Nandini Bose", "class_name": "Grade 9-B", "math_score": 44, "science_score": 52, "language_score": 30, "coding_score": 51, "robotics_hardware_score": 45, "digital_design_score": 58, "visual_arts_score": 77, "music_performing_score": 80, "creative_writing_score": 85, "athletics_stamina_score": 64, "team_sports_score": 75, "agility_reflex_score": 65, "public_speaking_score": 60, "team_leadership_score": 53, "event_organization_score": 57, "entrepreneurship_score": 90, "strategic_games_score": 95, "community_service_score": 78, "primary_talent": "Innovation & Strategy", "secondary_talent": "Arts & Creative", "achievements": "National Strategy & Business Case Finalist"}, {"register_number": "REG-2026-019", "name": "Devansh Malhotra", "class_name": "Grade 10-A", "math_score": 77, "science_score": 85, "language_score": 82, "coding_score": 68, "robotics_hardware_score": 56, "digital_design_score": 57, "visual_arts_score": 62, "music_performing_score": 71, "creative_writing_score": 66, "athletics_stamina_score": 61, "team_sports_score": 68, "agility_reflex_score": 55, "public_speaking_score": 83, "team_leadership_score": 74, "event_organization_score": 83, "entrepreneurship_score": 47, "strategic_games_score": 50, "community_service_score": 63, "primary_talent": "Academics", "secondary_talent": "Leadership & Communication", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-020", "name": "Riya Kapoor", "class_name": "Grade 10-B", "math_score": 47, "science_score": 48, "language_score": 55, "coding_score": 89, "robotics_hardware_score": 87, "digital_design_score": 89, "visual_arts_score": 41, "music_performing_score": 37, "creative_writing_score": 45, "athletics_stamina_score": 43, "team_sports_score": 60, "agility_reflex_score": 54, "public_speaking_score": 61, "team_leadership_score": 54, "event_organization_score": 55, "entrepreneurship_score": 81, "strategic_games_score": 75, "community_service_score": 84, "primary_talent": "Technical Skills", "secondary_talent": "Innovation & Strategy", "achievements": "Cybersecurity & Competitive Coding Finalist"}, {"register_number": "REG-2026-021", "name": "Pranav Kulkarni", "class_name": "Grade 11-A", "math_score": 75, "science_score": 90, "language_score": 76, "coding_score": 62, "robotics_hardware_score": 66, "digital_design_score": 61, "visual_arts_score": 84, "music_performing_score": 91, "creative_writing_score": 84, "athletics_stamina_score": 61, "team_sports_score": 61, "agility_reflex_score": 65, "public_speaking_score": 43, "team_leadership_score": 49, "event_organization_score": 43, "entrepreneurship_score": 37, "strategic_games_score": 49, "community_service_score": 36, "primary_talent": "Arts & Creative", "secondary_talent": "Academics", "achievements": "Classical Vocal & Instrumental Ensemble Lead"}, {"register_number": "REG-2026-022", "name": "Sanya Mirza-Khan", "class_name": "Grade 11-B", "math_score": 75, "science_score": 72, "language_score": 59, "coding_score": 54, "robotics_hardware_score": 68, "digital_design_score": 86, "visual_arts_score": 58, "music_performing_score": 66, "creative_writing_score": 50, "athletics_stamina_score": 88, "team_sports_score": 87, "agility_reflex_score": 91, "public_speaking_score": 62, "team_leadership_score": 51, "event_organization_score": 64, "entrepreneurship_score": 60, "strategic_games_score": 61, "community_service_score": 78, "primary_talent": "Sports & Athletics", "secondary_talent": "Technical Skills", "achievements": "Regional Swimming & Endurance Medalist"}, {"register_number": "REG-2026-023", "name": "Karthik Subramanian", "class_name": "Grade 12-A", "math_score": 59, "science_score": 44, "language_score": 59, "coding_score": 64, "robotics_hardware_score": 75, "digital_design_score": 59, "visual_arts_score": 69, "music_performing_score": 75, "creative_writing_score": 63, "athletics_stamina_score": 47, "team_sports_score": 60, "agility_reflex_score": 32, "public_speaking_score": 74, "team_leadership_score": 79, "event_organization_score": 84, "entrepreneurship_score": 58, "strategic_games_score": 58, "community_service_score": 61, "primary_talent": "Leadership & Communication", "secondary_talent": "Arts & Creative", "achievements": "Annual Tech & Cultural Fest Chief Organizer"}, {"register_number": "REG-2026-024", "name": "Aishwarya Pillai", "class_name": "Grade 12-B", "math_score": 58, "science_score": 58, "language_score": 56, "coding_score": 58, "robotics_hardware_score": 72, "digital_design_score": 55, "visual_arts_score": 60, "music_performing_score": 58, "creative_writing_score": 56, "athletics_stamina_score": 72, "team_sports_score": 70, "agility_reflex_score": 75, "public_speaking_score": 66, "team_leadership_score": 60, "event_organization_score": 73, "entrepreneurship_score": 84, "strategic_games_score": 81, "community_service_score": 88, "primary_talent": "Innovation & Strategy", "secondary_talent": "Sports & Athletics", "achievements": "State Inter-School Chess Championship Top 5"}, {"register_number": "REG-2026-025", "name": "Manav Sengupta", "class_name": "Grade 9-A", "math_score": 78, "science_score": 86, "language_score": 87, "coding_score": 62, "robotics_hardware_score": 49, "digital_design_score": 72, "visual_arts_score": 53, "music_performing_score": 58, "creative_writing_score": 36, "athletics_stamina_score": 65, "team_sports_score": 59, "agility_reflex_score": 73, "public_speaking_score": 52, "team_leadership_score": 55, "event_organization_score": 63, "entrepreneurship_score": 73, "strategic_games_score": 82, "community_service_score": 92, "primary_talent": "Academics", "secondary_talent": "Innovation & Strategy", "achievements": "Regional Quiz & Spelling Bee Finalist"}, {"register_number": "REG-2026-026", "name": "Shruti Saxena", "class_name": "Grade 9-B", "math_score": 76, "science_score": 68, "language_score": 71, "coding_score": 89, "robotics_hardware_score": 97, "digital_design_score": 93, "visual_arts_score": 72, "music_performing_score": 63, "creative_writing_score": 78, "athletics_stamina_score": 52, "team_sports_score": 62, "agility_reflex_score": 63, "public_speaking_score": 31, "team_leadership_score": 49, "event_organization_score": 37, "entrepreneurship_score": 49, "strategic_games_score": 64, "community_service_score": 54, "primary_talent": "Technical Skills", "secondary_talent": "Academics", "achievements": "Cybersecurity & Competitive Coding Finalist"}, {"register_number": "REG-2026-027", "name": "Varun Choudhary", "class_name": "Grade 10-A", "math_score": 67, "science_score": 64, "language_score": 57, "coding_score": 74, "robotics_hardware_score": 77, "digital_design_score": 78, "visual_arts_score": 93, "music_performing_score": 88, "creative_writing_score": 89, "athletics_stamina_score": 52, "team_sports_score": 41, "agility_reflex_score": 73, "public_speaking_score": 61, "team_leadership_score": 49, "event_organization_score": 62, "entrepreneurship_score": 49, "strategic_games_score": 42, "community_service_score": 55, "primary_talent": "Arts & Creative", "secondary_talent": "Technical Skills", "achievements": "Youth Literary Festival Short-Story Winner"}, {"register_number": "REG-2026-028", "name": "Pooja Hegde", "class_name": "Grade 10-B", "math_score": 40, "science_score": 58, "language_score": 69, "coding_score": 48, "robotics_hardware_score": 50, "digital_design_score": 56, "visual_arts_score": 73, "music_performing_score": 71, "creative_writing_score": 82, "athletics_stamina_score": 100, "team_sports_score": 93, "agility_reflex_score": 100, "public_speaking_score": 50, "team_leadership_score": 48, "event_organization_score": 39, "entrepreneurship_score": 69, "strategic_games_score": 57, "community_service_score": 46, "primary_talent": "Sports & Athletics", "secondary_talent": "Arts & Creative", "achievements": "District 400m & Relay Sprint Champion"}, {"register_number": "REG-2026-029", "name": "Harshvardhan Tiwari", "class_name": "Grade 11-A", "math_score": 55, "science_score": 59, "language_score": 61, "coding_score": 37, "robotics_hardware_score": 53, "digital_design_score": 45, "visual_arts_score": 68, "music_performing_score": 64, "creative_writing_score": 56, "athletics_stamina_score": 78, "team_sports_score": 75, "agility_reflex_score": 87, "public_speaking_score": 91, "team_leadership_score": 88, "event_organization_score": 94, "entrepreneurship_score": 65, "strategic_games_score": 51, "community_service_score": 52, "primary_talent": "Leadership & Communication", "secondary_talent": "Sports & Athletics", "achievements": "Head Boy / Student Council President"}, {"register_number": "REG-2026-030", "name": "Neha Agarwal", "class_name": "Grade 11-B", "math_score": 55, "science_score": 60, "language_score": 45, "coding_score": 69, "robotics_hardware_score": 65, "digital_design_score": 75, "visual_arts_score": 60, "music_performing_score": 61, "creative_writing_score": 48, "athletics_stamina_score": 38, "team_sports_score": 44, "agility_reflex_score": 54, "public_speaking_score": 64, "team_leadership_score": 70, "event_organization_score": 77, "entrepreneurship_score": 86, "strategic_games_score": 94, "community_service_score": 90, "primary_talent": "Innovation & Strategy", "secondary_talent": "Leadership & Communication", "achievements": "Social Impact Design Thinking Awardee"}, {"register_number": "REG-2026-031", "name": "Yashwant Thakur", "class_name": "Grade 12-A", "math_score": 87, "science_score": 91, "language_score": 82, "coding_score": 69, "robotics_hardware_score": 63, "digital_design_score": 61, "visual_arts_score": 52, "music_performing_score": 46, "creative_writing_score": 54, "athletics_stamina_score": 33, "team_sports_score": 40, "agility_reflex_score": 44, "public_speaking_score": 52, "team_leadership_score": 56, "event_organization_score": 40, "entrepreneurship_score": 59, "strategic_games_score": 56, "community_service_score": 59, "primary_talent": "Academics", "secondary_talent": "Technical Skills", "achievements": "Merit Scholar — 98% Aggregate"}, {"register_number": "REG-2026-032", "name": "Aditi Nambiar", "class_name": "Grade 12-B", "math_score": 50, "science_score": 49, "language_score": 54, "coding_score": 73, "robotics_hardware_score": 70, "digital_design_score": 88, "visual_arts_score": 70, "music_performing_score": 65, "creative_writing_score": 77, "athletics_stamina_score": 79, "team_sports_score": 69, "agility_reflex_score": 62, "public_speaking_score": 65, "team_leadership_score": 62, "event_organization_score": 56, "entrepreneurship_score": 73, "strategic_games_score": 68, "community_service_score": 51, "primary_talent": "Technical Skills", "secondary_talent": "Arts & Creative", "achievements": "Full-Stack Student Portal Developer"}, {"register_number": "REG-2026-033", "name": "Kunal Bhatia", "class_name": "Grade 9-A", "math_score": 57, "science_score": 55, "language_score": 62, "coding_score": 60, "robotics_hardware_score": 59, "digital_design_score": 57, "visual_arts_score": 87, "music_performing_score": 83, "creative_writing_score": 79, "athletics_stamina_score": 88, "team_sports_score": 86, "agility_reflex_score": 79, "public_speaking_score": 58, "team_leadership_score": 60, "event_organization_score": 50, "entrepreneurship_score": 49, "strategic_games_score": 38, "community_service_score": 48, "primary_talent": "Sports & Athletics", "secondary_talent": "Arts & Creative", "achievements": "Varsity Basketball Team Captain"}, {"register_number": "REG-2026-034", "name": "Swati Mishra", "class_name": "Grade 9-B", "math_score": 59, "science_score": 52, "language_score": 44, "coding_score": 66, "robotics_hardware_score": 64, "digital_design_score": 57, "visual_arts_score": 45, "music_performing_score": 41, "creative_writing_score": 55, "athletics_stamina_score": 81, "team_sports_score": 90, "agility_reflex_score": 96, "public_speaking_score": 79, "team_leadership_score": 73, "event_organization_score": 67, "entrepreneurship_score": 60, "strategic_games_score": 60, "community_service_score": 68, "primary_talent": "Sports & Athletics", "secondary_talent": "Leadership & Communication", "achievements": "Varsity Basketball Team Captain"}, {"register_number": "REG-2026-035", "name": "Omkar Pawar", "class_name": "Grade 10-A", "math_score": 57, "science_score": 48, "language_score": 55, "coding_score": 55, "robotics_hardware_score": 52, "digital_design_score": 58, "visual_arts_score": 49, "music_performing_score": 56, "creative_writing_score": 51, "athletics_stamina_score": 63, "team_sports_score": 51, "agility_reflex_score": 57, "public_speaking_score": 78, "team_leadership_score": 73, "event_organization_score": 74, "entrepreneurship_score": 80, "strategic_games_score": 79, "community_service_score": 87, "primary_talent": "Innovation & Strategy", "secondary_talent": "Leadership & Communication", "achievements": "Eco-Campus Zero-Waste Initiative Founder"}, {"register_number": "REG-2026-036", "name": "Divya Venkatesh", "class_name": "Grade 10-B", "math_score": 80, "science_score": 87, "language_score": 71, "coding_score": 60, "robotics_hardware_score": 59, "digital_design_score": 63, "visual_arts_score": 64, "music_performing_score": 46, "creative_writing_score": 64, "athletics_stamina_score": 67, "team_sports_score": 52, "agility_reflex_score": 54, "public_speaking_score": 77, "team_leadership_score": 58, "event_organization_score": 46, "entrepreneurship_score": 88, "strategic_games_score": 87, "community_service_score": 95, "primary_talent": "Innovation & Strategy", "secondary_talent": "Academics", "achievements": "Young Entrepreneurs Pitch Challenge Winner"}, {"register_number": "REG-2026-037", "name": "Rishabh Jain", "class_name": "Grade 11-A", "math_score": 88, "science_score": 87, "language_score": 89, "coding_score": 45, "robotics_hardware_score": 66, "digital_design_score": 53, "visual_arts_score": 71, "music_performing_score": 72, "creative_writing_score": 67, "athletics_stamina_score": 38, "team_sports_score": 46, "agility_reflex_score": 44, "public_speaking_score": 52, "team_leadership_score": 42, "event_organization_score": 56, "entrepreneurship_score": 45, "strategic_games_score": 44, "community_service_score": 60, "primary_talent": "Academics", "secondary_talent": "Arts & Creative", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-038", "name": "Aparna Ghosh", "class_name": "Grade 11-B", "math_score": 50, "science_score": 51, "language_score": 53, "coding_score": 89, "robotics_hardware_score": 88, "digital_design_score": 89, "visual_arts_score": 57, "music_performing_score": 44, "creative_writing_score": 30, "athletics_stamina_score": 74, "team_sports_score": 76, "agility_reflex_score": 77, "public_speaking_score": 48, "team_leadership_score": 58, "event_organization_score": 45, "entrepreneurship_score": 65, "strategic_games_score": 49, "community_service_score": 65, "primary_talent": "Technical Skills", "secondary_talent": "Sports & Athletics", "achievements": "3D CAD & IoT Prototype Awardee"}, {"register_number": "REG-2026-039", "name": "Samarth Naik", "class_name": "Grade 12-A", "math_score": 61, "science_score": 75, "language_score": 57, "coding_score": 45, "robotics_hardware_score": 37, "digital_design_score": 47, "visual_arts_score": 89, "music_performing_score": 95, "creative_writing_score": 96, "athletics_stamina_score": 58, "team_sports_score": 59, "agility_reflex_score": 61, "public_speaking_score": 84, "team_leadership_score": 65, "event_organization_score": 74, "entrepreneurship_score": 68, "strategic_games_score": 62, "community_service_score": 65, "primary_talent": "Arts & Creative", "secondary_talent": "Leadership & Communication", "achievements": "State-Level Watercolor & Sketching First Prize"}, {"register_number": "REG-2026-040", "name": "Bhavna Chauhan", "class_name": "Grade 12-B", "math_score": 54, "science_score": 59, "language_score": 54, "coding_score": 47, "robotics_hardware_score": 51, "digital_design_score": 56, "visual_arts_score": 69, "music_performing_score": 72, "creative_writing_score": 58, "athletics_stamina_score": 90, "team_sports_score": 90, "agility_reflex_score": 86, "public_speaking_score": 56, "team_leadership_score": 61, "event_organization_score": 54, "entrepreneurship_score": 78, "strategic_games_score": 58, "community_service_score": 78, "primary_talent": "Sports & Athletics", "secondary_talent": "Innovation & Strategy", "achievements": "State Under-17 Badminton Semi-Finalist"}, {"register_number": "REG-2026-041", "name": "Tejaswini Rao", "class_name": "Grade 9-A", "math_score": 68, "science_score": 81, "language_score": 81, "coding_score": 46, "robotics_hardware_score": 63, "digital_design_score": 48, "visual_arts_score": 59, "music_performing_score": 62, "creative_writing_score": 72, "athletics_stamina_score": 58, "team_sports_score": 65, "agility_reflex_score": 66, "public_speaking_score": 94, "team_leadership_score": 91, "event_organization_score": 100, "entrepreneurship_score": 45, "strategic_games_score": 46, "community_service_score": 49, "primary_talent": "Leadership & Communication", "secondary_talent": "Academics", "achievements": "National Debate Championship Finalist"}, {"register_number": "REG-2026-042", "name": "Gaurav Shetty", "class_name": "Grade 9-B", "math_score": 58, "science_score": 58, "language_score": 75, "coding_score": 69, "robotics_hardware_score": 80, "digital_design_score": 80, "visual_arts_score": 54, "music_performing_score": 58, "creative_writing_score": 55, "athletics_stamina_score": 34, "team_sports_score": 48, "agility_reflex_score": 43, "public_speaking_score": 67, "team_leadership_score": 72, "event_organization_score": 74, "entrepreneurship_score": 91, "strategic_games_score": 94, "community_service_score": 96, "primary_talent": "Innovation & Strategy", "secondary_talent": "Technical Skills", "achievements": "National Strategy & Business Case Finalist"}, {"register_number": "REG-2026-043", "name": "Mitali Roy", "class_name": "Grade 10-A", "math_score": 89, "science_score": 93, "language_score": 88, "coding_score": 49, "robotics_hardware_score": 57, "digital_design_score": 52, "visual_arts_score": 52, "music_performing_score": 43, "creative_writing_score": 52, "athletics_stamina_score": 63, "team_sports_score": 79, "agility_reflex_score": 67, "public_speaking_score": 56, "team_leadership_score": 56, "event_organization_score": 65, "entrepreneurship_score": 48, "strategic_games_score": 56, "community_service_score": 53, "primary_talent": "Academics", "secondary_talent": "Sports & Athletics", "achievements": "Merit Scholar — 98% Aggregate"}, {"register_number": "REG-2026-044", "name": "Akash Deep", "class_name": "Grade 10-B", "math_score": 69, "science_score": 71, "language_score": 49, "coding_score": 82, "robotics_hardware_score": 95, "digital_design_score": 94, "visual_arts_score": 61, "music_performing_score": 53, "creative_writing_score": 48, "athletics_stamina_score": 40, "team_sports_score": 45, "agility_reflex_score": 52, "public_speaking_score": 80, "team_leadership_score": 79, "event_organization_score": 69, "entrepreneurship_score": 63, "strategic_games_score": 58, "community_service_score": 51, "primary_talent": "Technical Skills", "secondary_talent": "Leadership & Communication", "achievements": "Inter-School Hackathon Winner"}, {"register_number": "REG-2026-045", "name": "Zoya Siddiqui", "class_name": "Grade 11-A", "math_score": 46, "science_score": 54, "language_score": 42, "coding_score": 58, "robotics_hardware_score": 66, "digital_design_score": 68, "visual_arts_score": 81, "music_performing_score": 96, "creative_writing_score": 89, "athletics_stamina_score": 52, "team_sports_score": 55, "agility_reflex_score": 50, "public_speaking_score": 46, "team_leadership_score": 58, "event_organization_score": 44, "entrepreneurship_score": 64, "strategic_games_score": 73, "community_service_score": 79, "primary_talent": "Arts & Creative", "secondary_talent": "Innovation & Strategy", "achievements": "Annual Cultural Fest Choreography Director"}, {"register_number": "REG-2026-046", "name": "Eshan Mukherjee", "class_name": "Grade 11-B", "math_score": 70, "science_score": 65, "language_score": 70, "coding_score": 61, "robotics_hardware_score": 70, "digital_design_score": 79, "visual_arts_score": 54, "music_performing_score": 70, "creative_writing_score": 61, "athletics_stamina_score": 86, "team_sports_score": 84, "agility_reflex_score": 84, "public_speaking_score": 49, "team_leadership_score": 48, "event_organization_score": 65, "entrepreneurship_score": 49, "strategic_games_score": 54, "community_service_score": 61, "primary_talent": "Sports & Athletics", "secondary_talent": "Technical Skills", "achievements": "Regional Swimming & Endurance Medalist"}, {"register_number": "REG-2026-047", "name": "Lavanya Prasad", "class_name": "Grade 12-A", "math_score": 54, "science_score": 69, "language_score": 72, "coding_score": 84, "robotics_hardware_score": 85, "digital_design_score": 85, "visual_arts_score": 59, "music_performing_score": 58, "creative_writing_score": 45, "athletics_stamina_score": 52, "team_sports_score": 57, "agility_reflex_score": 73, "public_speaking_score": 94, "team_leadership_score": 85, "event_organization_score": 80, "entrepreneurship_score": 66, "strategic_games_score": 66, "community_service_score": 75, "primary_talent": "Leadership & Communication", "secondary_talent": "Technical Skills", "achievements": "Model UN Best Delegate Award"}, {"register_number": "REG-2026-048", "name": "Tarun Khanna", "class_name": "Grade 12-B", "math_score": 51, "science_score": 40, "language_score": 51, "coding_score": 38, "robotics_hardware_score": 42, "digital_design_score": 43, "visual_arts_score": 88, "music_performing_score": 77, "creative_writing_score": 76, "athletics_stamina_score": 58, "team_sports_score": 63, "agility_reflex_score": 59, "public_speaking_score": 45, "team_leadership_score": 57, "event_organization_score": 47, "entrepreneurship_score": 91, "strategic_games_score": 92, "community_service_score": 100, "primary_talent": "Innovation & Strategy", "secondary_talent": "Arts & Creative", "achievements": "Social Impact Design Thinking Awardee"}, {"register_number": "REG-2026-049", "name": "Simran Kaur", "class_name": "Grade 9-A", "math_score": 76, "science_score": 84, "language_score": 87, "coding_score": 51, "robotics_hardware_score": 44, "digital_design_score": 55, "visual_arts_score": 65, "music_performing_score": 71, "creative_writing_score": 66, "athletics_stamina_score": 65, "team_sports_score": 61, "agility_reflex_score": 60, "public_speaking_score": 66, "team_leadership_score": 72, "event_organization_score": 74, "entrepreneurship_score": 58, "strategic_games_score": 48, "community_service_score": 52, "primary_talent": "Academics", "secondary_talent": "Leadership & Communication", "achievements": "National Science Olympiad Gold Medalist"}, {"register_number": "REG-2026-050", "name": "Vivek Narayan", "class_name": "Grade 9-B", "math_score": 77, "science_score": 72, "language_score": 54, "coding_score": 76, "robotics_hardware_score": 72, "digital_design_score": 82, "visual_arts_score": 53, "music_performing_score": 41, "creative_writing_score": 48, "athletics_stamina_score": 56, "team_sports_score": 57, "agility_reflex_score": 43, "public_speaking_score": 51, "team_leadership_score": 63, "event_organization_score": 57, "entrepreneurship_score": 70, "strategic_games_score": 75, "community_service_score": 76, "primary_talent": "Technical Skills", "secondary_talent": "Innovation & Strategy", "achievements": "Cybersecurity & Competitive Coding Finalist"}, {"register_number": "REG-2026-051", "name": "Charvi Singhal", "class_name": "Grade 10-A", "math_score": 89, "science_score": 86, "language_score": 78, "coding_score": 61, "robotics_hardware_score": 61, "digital_design_score": 36, "visual_arts_score": 99, "music_performing_score": 85, "creative_writing_score": 84, "athletics_stamina_score": 58, "team_sports_score": 53, "agility_reflex_score": 49, "public_speaking_score": 46, "team_leadership_score": 45, "event_organization_score": 70, "entrepreneurship_score": 57, "strategic_games_score": 46, "community_service_score": 49, "primary_talent": "Arts & Creative", "secondary_talent": "Academics", "achievements": "Youth Literary Festival Short-Story Winner"}, {"register_number": "REG-2026-052", "name": "Darshan Gowda", "class_name": "Grade 10-B", "math_score": 45, "science_score": 55, "language_score": 52, "coding_score": 70, "robotics_hardware_score": 85, "digital_design_score": 77, "visual_arts_score": 67, "music_performing_score": 70, "creative_writing_score": 56, "athletics_stamina_score": 91, "team_sports_score": 84, "agility_reflex_score": 90, "public_speaking_score": 59, "team_leadership_score": 54, "event_organization_score": 54, "entrepreneurship_score": 38, "strategic_games_score": 57, "community_service_score": 58, "primary_talent": "Sports & Athletics", "secondary_talent": "Technical Skills", "achievements": "Regional Swimming & Endurance Medalist"}, {"register_number": "REG-2026-053", "name": "Hema Rajagopal", "class_name": "Grade 11-A", "math_score": 58, "science_score": 63, "language_score": 63, "coding_score": 57, "robotics_hardware_score": 38, "digital_design_score": 60, "visual_arts_score": 81, "music_performing_score": 75, "creative_writing_score": 72, "athletics_stamina_score": 65, "team_sports_score": 54, "agility_reflex_score": 74, "public_speaking_score": 85, "team_leadership_score": 91, "event_organization_score": 85, "entrepreneurship_score": 58, "strategic_games_score": 51, "community_service_score": 66, "primary_talent": "Leadership & Communication", "secondary_talent": "Arts & Creative", "achievements": "National Debate Championship Finalist"}, {"register_number": "REG-2026-054", "name": "Ibrahim Qureshi", "class_name": "Grade 11-B", "math_score": 56, "science_score": 49, "language_score": 54, "coding_score": 57, "robotics_hardware_score": 57, "digital_design_score": 51, "visual_arts_score": 71, "music_performing_score": 71, "creative_writing_score": 79, "athletics_stamina_score": 78, "team_sports_score": 83, "agility_reflex_score": 77, "public_speaking_score": 39, "team_leadership_score": 57, "event_organization_score": 47, "entrepreneurship_score": 89, "strategic_games_score": 70, "community_service_score": 71, "primary_talent": "Sports & Athletics", "secondary_talent": "Innovation & Strategy", "achievements": "Regional Swimming & Endurance Medalist"}, {"register_number": "REG-2026-055", "name": "Jhanvi Trivedi", "class_name": "Grade 12-A", "math_score": 88, "science_score": 89, "language_score": 81, "coding_score": 81, "robotics_hardware_score": 72, "digital_design_score": 66, "visual_arts_score": 45, "music_performing_score": 31, "creative_writing_score": 50, "athletics_stamina_score": 55, "team_sports_score": 62, "agility_reflex_score": 58, "public_speaking_score": 59, "team_leadership_score": 42, "event_organization_score": 63, "entrepreneurship_score": 74, "strategic_games_score": 60, "community_service_score": 69, "primary_talent": "Academics", "secondary_talent": "Technical Skills", "achievements": "School Topper in Mathematics & Physics"}, {"register_number": "REG-2026-056", "name": "Keshav Deshpande", "class_name": "Grade 12-B", "math_score": 58, "science_score": 73, "language_score": 68, "coding_score": 89, "robotics_hardware_score": 95, "digital_design_score": 95, "visual_arts_score": 63, "music_performing_score": 68, "creative_writing_score": 53, "athletics_stamina_score": 54, "team_sports_score": 56, "agility_reflex_score": 60, "public_speaking_score": 61, "team_leadership_score": 67, "event_organization_score": 61, "entrepreneurship_score": 48, "strategic_games_score": 55, "community_service_score": 34, "primary_talent": "Technical Skills", "secondary_talent": "Academics", "achievements": "Inter-School Hackathon Winner"}, {"register_number": "REG-2026-057", "name": "Lakshmi Menon", "class_name": "Grade 9-A", "math_score": 53, "science_score": 48, "language_score": 50, "coding_score": 84, "robotics_hardware_score": 85, "digital_design_score": 97, "visual_arts_score": 86, "music_performing_score": 93, "creative_writing_score": 93, "athletics_stamina_score": 49, "team_sports_score": 75, "agility_reflex_score": 59, "public_speaking_score": 68, "team_leadership_score": 60, "event_organization_score": 59, "entrepreneurship_score": 56, "strategic_games_score": 69, "community_service_score": 82, "primary_talent": "Arts & Creative", "secondary_talent": "Technical Skills", "achievements": "State-Level Watercolor & Sketching First Prize"}, {"register_number": "REG-2026-058", "name": "Mayank Soni", "class_name": "Grade 9-B", "math_score": 45, "science_score": 44, "language_score": 44, "coding_score": 51, "robotics_hardware_score": 61, "digital_design_score": 40, "visual_arts_score": 71, "music_performing_score": 76, "creative_writing_score": 67, "athletics_stamina_score": 90, "team_sports_score": 89, "agility_reflex_score": 75, "public_speaking_score": 71, "team_leadership_score": 55, "event_organization_score": 67, "entrepreneurship_score": 68, "strategic_games_score": 65, "community_service_score": 65, "primary_talent": "Sports & Athletics", "secondary_talent": "Arts & Creative", "achievements": "Varsity Basketball Team Captain"}, {"register_number": "REG-2026-059", "name": "Niharika Das", "class_name": "Grade 10-A", "math_score": 77, "science_score": 44, "language_score": 65, "coding_score": 39, "robotics_hardware_score": 54, "digital_design_score": 63, "visual_arts_score": 49, "music_performing_score": 39, "creative_writing_score": 40, "athletics_stamina_score": 73, "team_sports_score": 80, "agility_reflex_score": 66, "public_speaking_score": 98, "team_leadership_score": 94, "event_organization_score": 98, "entrepreneurship_score": 77, "strategic_games_score": 65, "community_service_score": 66, "primary_talent": "Leadership & Communication", "secondary_talent": "Sports & Athletics", "achievements": "National Debate Championship Finalist"}, {"register_number": "REG-2026-060", "name": "Parthasarathy V", "class_name": "Grade 10-B", "math_score": 41, "science_score": 51, "language_score": 48, "coding_score": 57, "robotics_hardware_score": 61, "digital_design_score": 54, "visual_arts_score": 46, "music_performing_score": 69, "creative_writing_score": 70, "athletics_stamina_score": 64, "team_sports_score": 54, "agility_reflex_score": 54, "public_speaking_score": 73, "team_leadership_score": 73, "event_organization_score": 77, "entrepreneurship_score": 87, "strategic_games_score": 81, "community_service_score": 91, "primary_talent": "Innovation & Strategy", "secondary_talent": "Leadership & Communication", "achievements": "Young Entrepreneurs Pitch Challenge Winner"}];
+    const TALENT_CATALOG = {
+  "Academics": {
+    "id": "academics",
+    "label": "Academics",
+    "short_label": "Academics",
+    "color": "#2563eb",
+    "bg_soft": "#eff6ff",
+    "tagline": "Analytical mastery, conceptual depth, and scholarly excellence",
+    "description": "Evaluates mathematical reasoning, scientific inquiry, and linguistic fluency across standardized assessments, olympiads, and research projects.",
+    "indicators": [
+      {"key": "math_score", "label": "Mathematics & Quantitative Reasoning"},
+      {"key": "science_score", "label": "Science & Experimental Inquiry"},
+      {"key": "language_score", "label": "Language, Literature & Comprehension"}
+    ],
+    "clubs": ["Science Olympiad Society", "Mathematics Circle", "Academic Research Lab", "Quiz & Trivia Guild"],
+    "competitions": ["National Science Olympiad", "AMC / Regional Math Olympiad", "Junior Research Symposium"],
+    "careers": ["Data Scientist", "Research Physicist", "Biomedical Researcher", "Economist", "Professor"]
+  },
+  "Technical Skills": {
+    "id": "technical",
+    "label": "Technical Skills",
+    "short_label": "Technical",
+    "color": "#0d9488",
+    "bg_soft": "#f0fdfa",
+    "tagline": "Engineering mindset, software fluency, and hands-on prototyping",
+    "description": "Measures algorithmic thinking, programming proficiency, robotics & hardware tinkering, and digital design or CAD capabilities.",
+    "indicators": [
+      {"key": "coding_score", "label": "Programming & Algorithmic Logic"},
+      {"key": "robotics_hardware_score", "label": "Robotics, IoT & Hardware Tinkering"},
+      {"key": "digital_design_score", "label": "UI/UX, CAD & Digital Prototyping"}
+    ],
+    "clubs": ["Coding & AI Club", "Robotics & Mechatronics Lab", "Open Source Builders Guild", "Cybersecurity Circle"],
+    "competitions": ["National Student Hackathon", "FIRST Robotics Challenge", "IOI / Informatics Olympiad"],
+    "careers": ["Software Engineer", "Robotics Architect", "AI/ML Engineer", "Product Designer", "Systems Engineer"]
+  },
+  "Arts & Creative": {
+    "id": "arts",
+    "label": "Arts & Creative",
+    "short_label": "Arts",
+    "color": "#d97706",
+    "bg_soft": "#fffbeb",
+    "tagline": "Aesthetic vision, expressive originality, and performing artistry",
+    "description": "Captures visual composition, musical rhythm and vocal/instrumental skill, as well as imaginative storytelling and dramatic expression.",
+    "indicators": [
+      {"key": "visual_arts_score", "label": "Visual Arts, Illustration & Craft"},
+      {"key": "music_performing_score", "label": "Music, Dance & Performing Arts"},
+      {"key": "creative_writing_score", "label": "Creative Writing & Storytelling"}
+    ],
+    "clubs": ["Fine Arts Studio", "School Symphony & Choir", "Theater & Drama Ensemble", "Literary Magazine"],
+    "competitions": ["State Youth Arts Biennale", "Inter-School Music & Classical Fest", "National Young Writers Award"],
+    "careers": ["Creative Director", "Architect", "Film & Sound Designer", "Industrial Designer", "Author"]
+  },
+  "Sports & Athletics": {
+    "id": "sports",
+    "label": "Sports & Athletics",
+    "short_label": "Sports",
+    "color": "#dc2626",
+    "bg_soft": "#fef2f2",
+    "tagline": "Physical endurance, tactical teamwork, and peak kinesthetic agility",
+    "description": "Assesses cardiovascular stamina, team-sport coordination, reaction speed, and competitive composure in athletic events.",
+    "indicators": [
+      {"key": "athletics_stamina_score", "label": "Track, Endurance & Physical Stamina"},
+      {"key": "team_sports_score", "label": "Team Sports & Tactical Coordination"},
+      {"key": "agility_reflex_score", "label": "Agility, Balance & Reflex Speed"}
+    ],
+    "clubs": ["Varsity Track & Field", "Basketball & Football Squad", "Aquatics & Badminton Academy", "Fitness & Conditioning"],
+    "competitions": ["District Athletics Meet", "State Inter-School Championship", "National Junior Games"],
+    "careers": ["Sports Scientist", "Athletic Coach", "Physiotherapist", "Professional Athlete", "Sports Analyst"]
+  },
+  "Leadership & Communication": {
+    "id": "leadership",
+    "label": "Leadership & Communication",
+    "short_label": "Leadership",
+    "color": "#7c3aed",
+    "bg_soft": "#f5f3ff",
+    "tagline": "Persuasive voice, collaborative stewardship, and organizational poise",
+    "description": "Highlights public speaking, structured debate, team mobilization, and the ability to coordinate peers and complex events.",
+    "indicators": [
+      {"key": "public_speaking_score", "label": "Public Speaking & Debate"},
+      {"key": "team_leadership_score", "label": "Team Leadership & Conflict Resolution"},
+      {"key": "event_organization_score", "label": "Event Planning & Execution"}
+    ],
+    "clubs": ["Model United Nations", "Debate & Oratory Union", "Student Council", "Peer Mentoring Network"],
+    "competitions": ["National Model UN Conference", "World Schools Debate Trials", "Youth Leadership Summit"],
+    "careers": ["Policy Strategist", "Management Consultant", "Diplomat", "Corporate Executive", "Legal Counsel"]
+  },
+  "Innovation & Strategy": {
+    "id": "innovation",
+    "label": "Innovation & Strategy",
+    "short_label": "Innovation",
+    "color": "#059669",
+    "bg_soft": "#ecfdf5",
+    "tagline": "Entrepreneurial initiative, strategic foresight, and civic impact",
+    "description": "Combines venture ideation, game-theoretic and strategic reasoning (chess, case competitions), and community-first problem solving.",
+    "indicators": [
+      {"key": "entrepreneurship_score", "label": "Entrepreneurship & Initiative"},
+      {"key": "strategic_games_score", "label": "Strategic Thinking & Chess"},
+      {"key": "community_service_score", "label": "Social Impact & Civic Action"}
+    ],
+    "clubs": ["Young Entrepreneurs Incubator", "Chess & Strategy Society", "Eco-Action & Civic Lab", "Design Thinking Club"],
+    "competitions": ["National Student Startup Pitch", "Inter-School Chess Open", "Social Innovation Challenge"],
+    "careers": ["Product Manager", "Startup Founder", "Sustainability Strategist", "Venture Analyst", "Urban Planner"]
+  }
+}
+;
+  </script>
+  <script>
+    const TALENT_ORDER = [
+      "Academics",
+      "Technical Skills",
+      "Arts & Creative",
+      "Sports & Athletics",
+      "Leadership & Communication",
+      "Innovation & Strategy",
+    ];
+    const ALL_SKILLS = TALENT_ORDER.flatMap((d) => TALENT_CATALOG[d].indicators.map((i) => i.key));
+    const STORAGE_KEY = "talentpulse_students_v1";
+
+    const appState = {
+      students: [],
+      model: null,
+      scores: {},
+      activeDatasetDomain: "Academics",
+      batchPredictions: [],
+    };
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function loadStudentsData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= 60) return parsed;
+        }
+      } catch (_) {}
+      return INITIAL_STUDENTS.map((r) => ({ ...r }));
+    }
+
+    function computeDomainScores(row) {
+      const out = {};
+      TALENT_ORDER.forEach((d) => {
+        const keys = TALENT_CATALOG[d].indicators.map((i) => i.key);
+        const avg = keys.reduce((acc, k) => acc + Number(row[k] ?? 55), 0) / keys.length;
+        out[d] = Math.round(avg * 10) / 10;
+      });
+      return out;
+    }
+
+    /* In-browser Multinomial Softmax Logistic Regression */
+    function softmax(logits) {
+      const max = Math.max(...logits);
+      const exps = logits.map((v) => Math.exp(v - max));
+      const sum = exps.reduce((a, b) => a + b, 0);
+      return exps.map((v) => v / sum);
+    }
+
+    function trainModel(students) {
+      const n = students.length;
+      const f = ALL_SKILLS.length;
+      const c = TALENT_ORDER.length;
+      const X = students.map((s) => ALL_SKILLS.map((k) => Number(s[k] ?? 55)));
+      const yIdx = students.map((s) => Math.max(0, TALENT_ORDER.indexOf(s.primary_talent)));
+
+      const mean = Array(f).fill(0);
+      X.forEach((row) => row.forEach((v, j) => (mean[j] += v / n)));
+      const std = Array(f).fill(0);
+      X.forEach((row) => row.forEach((v, j) => (std[j] += Math.pow(v - mean[j], 2) / n)));
+      for (let j = 0; j < f; j++) std[j] = Math.sqrt(std[j]) < 1e-6 ? 1 : Math.sqrt(std[j]);
+
+      const Xnorm = X.map((row) => row.map((v, j) => (v - mean[j]) / std[j]));
+      const W = Array.from({ length: f }, () => Array(c).fill(0));
+      const b = Array(c).fill(0);
+      const lr = 0.25, reg = 0.05, epochs = 500;
+
+      for (let ep = 0; ep < epochs; ep++) {
+        const gradW = Array.from({ length: f }, () => Array(c).fill(0));
+        const gradB = Array(c).fill(0);
+        for (let i = 0; i < n; i++) {
+          const logits = b.map((bk, k) => {
+            let sum = bk;
+            for (let j = 0; j < f; j++) sum += Xnorm[i][j] * W[j][k];
+            return sum;
+          });
+          const probs = softmax(logits);
+          for (let k = 0; k < c; k++) {
+            const diff = (probs[k] - (yIdx[i] === k ? 1 : 0)) / n;
+            gradB[k] += diff;
+            for (let j = 0; j < f; j++) gradW[j][k] += Xnorm[i][j] * diff;
+          }
+        }
+        for (let k = 0; k < c; k++) {
+          b[k] -= lr * gradB[k];
+          for (let j = 0; j < f; j++) W[j][k] -= lr * (gradW[j][k] + reg * W[j][k]);
+        }
+      }
+
+      let correct = 0;
+      Xnorm.forEach((row, i) => {
+        const probs = softmax(b.map((bk, k) => bk + row.reduce((s, v, j) => s + v * W[j][k], 0)));
+        const pred = probs.indexOf(Math.max(...probs));
+        if (pred === yIdx[i]) correct++;
+      });
+
+      return { mean, std, W, b, Xnorm, trainAcc: Math.round((correct / n) * 1000) / 10 };
+    }
+
+    function predictStudent(name, className, regNo, scoreObj) {
+      const m = appState.model;
+      const vec = ALL_SKILLS.map((k) => Math.max(0, Math.min(100, Number(scoreObj[k] ?? 55))));
+      const vecNorm = vec.map((v, j) => (v - m.mean[j]) / m.std[j]);
+      const logits = m.b.map((bk, k) => bk + vecNorm.reduce((s, v, j) => s + v * m.W[j][k], 0));
+      const probs = softmax(logits);
+
+      const domainScores = {};
+      const domainPct = {};
+      const allDomainCols = Object.fromEntries(TALENT_ORDER.map((d) => [d, []]));
+      appState.students.forEach((st) => {
+        const ds = computeDomainScores(st);
+        TALENT_ORDER.forEach((d) => allDomainCols[d].push(ds[d]));
+      });
+
+      TALENT_ORDER.forEach((d) => {
+        const keys = TALENT_CATALOG[d].indicators.map((i) => i.key);
+        const val = keys.reduce((a, k) => a + vec[ALL_SKILLS.indexOf(k)], 0) / keys.length;
+        domainScores[d] = Math.round(val * 10) / 10;
+        const arr = allDomainCols[d];
+        domainPct[d] = Math.round((arr.filter((v) => v <= val).length / arr.length) * 1000) / 10;
+      });
+
+      const probMap = Object.fromEntries(TALENT_ORDER.map((d, i) => [d, probs[i]]));
+      const ranked = [...TALENT_ORDER].sort((a, b) => probMap[b] - probMap[a] || domainScores[b] - domainScores[a]);
+      const primary = ranked[0], secondary = ranked[1];
+
+      const classMatches = appState.students.filter((s) => s.class_name.toLowerCase() === className.toLowerCase());
+      const pool = classMatches.length ? classMatches : appState.students;
+      const classAvg = {};
+      TALENT_ORDER.forEach((d) => {
+        classAvg[d] = Math.round((pool.reduce((a, s) => a + computeDomainScores(s)[d], 0) / pool.length) * 10) / 10;
+      });
+
+      const vecMag = Math.sqrt(vecNorm.reduce((a, v) => a + v * v, 0)) || 1;
+      const peers = appState.students
+        .map((st, idx) => {
+          if (st.register_number.toLowerCase() === regNo.toLowerCase()) return null;
+          const peerVec = m.Xnorm[idx];
+          const peerMag = Math.sqrt(peerVec.reduce((a, v) => a + v * v, 0)) || 1;
+          const dot = peerVec.reduce((a, v, j) => a + v * vecNorm[j], 0);
+          const sim = Math.round(Math.max(0, Math.min(99.9, ((dot / (peerMag * vecMag)) + 1) / 2 * 100)) * 10) / 10;
+          return { ...st, similarity: sim };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.similarity - a.similarity)
+        .slice(0, 3);
+
+      const skillList = ALL_SKILLS.map((k, idx) => {
+        let label = k;
+        TALENT_ORDER.forEach((d) => TALENT_CATALOG[d].indicators.forEach((ind) => { if (ind.key === k) label = ind.label; }));
+        return { key: k, label, score: Math.round(vec[idx]) };
+      }).sort((a, b) => b.score - a.score);
+
+      const pMeta = TALENT_CATALOG[primary], sMeta = TALENT_CATALOG[secondary];
+      return {
+        student: { name, class_name: className, register_number: regNo },
+        primary_talent: primary,
+        secondary_talent: secondary,
+        confidence: Math.round(probMap[primary] * 1000) / 10,
+        domain_scores: domainScores,
+        class_average_domains: classAvg,
+        probabilities: ranked.map((d) => ({
+          talent: d,
+          probability: Math.round(probMap[d] * 1000) / 10,
+          domain_score: domainScores[d],
+          percentile: domainPct[d],
+          color: TALENT_CATALOG[d].color,
+        })),
+        top_strengths: skillList.slice(0, 4),
+        growth_areas: skillList.slice(-2).reverse(),
+        similar_students: peers,
+        recommendations: {
+          summary: `${name} (${regNo}, ${className}) demonstrates strongest aptitude in ${primary} (${domainScores[primary]}/100, ${Math.round(probMap[primary] * 1000) / 10}% confidence) with a complementary edge in ${secondary}.`,
+          clubs: [...pMeta.clubs.slice(0, 2), ...sMeta.clubs.slice(0, 2)],
+          competitions: [...pMeta.competitions.slice(0, 2), ...sMeta.competitions.slice(0, 1)],
+          careers: [...pMeta.careers.slice(0, 3), ...sMeta.careers.slice(0, 2)],
+        },
+      };
+    }
+
+    function initDefaultScores(val = 60) { ALL_SKILLS.forEach((k) => (appState.scores[k] = val)); }
+
+    function renderSliders() {
+      const container = document.getElementById("domain-sliders-container");
+      const showDetailed = document.getElementById("toggle-detailed-skills").checked;
+      container.innerHTML = "";
+
+      TALENT_ORDER.forEach((dName) => {
+        const meta = TALENT_CATALOG[dName];
+        const card = el("div", "domain-slider-card");
+        const avg = Math.round(meta.indicators.reduce((a, ind) => a + Number(appState.scores[ind.key] ?? 60), 0) / meta.indicators.length);
+
+        const head = el("div", "domain-slider-head");
+        const tw = el("div", "domain-title-wrap");
+        const sw = el("span", "domain-swatch");
+        sw.style.backgroundColor = meta.color;
+        tw.appendChild(sw);
+        tw.appendChild(el("span", "", dName));
+        const badge = el("span", "score-val-badge", avg);
+        head.appendChild(tw); head.appendChild(badge);
+
+        const slider = document.createElement("input");
+        slider.type = "range"; slider.min = "0"; slider.max = "100"; slider.value = String(avg);
+        const subList = el("div", showDetailed ? "subskill-list" : "subskill-list hidden");
+
+        slider.addEventListener("input", () => {
+          const v = Number(slider.value);
+          badge.textContent = String(v);
+          meta.indicators.forEach((ind) => {
+            appState.scores[ind.key] = v;
+            const inp = subList.querySelector(`input[data-skill="${ind.key}"]`);
+            const lbl = subList.querySelector(`span[data-skill-val="${ind.key}"]`);
+            if (inp) inp.value = String(v);
+            if (lbl) lbl.textContent = String(v);
+          });
+        });
+
+        meta.indicators.forEach((ind) => {
+          const row = el("div", "subskill-row");
+          const sh = el("div", "subskill-head");
+          sh.appendChild(el("span", "", ind.label));
+          const sv = el("span", "", appState.scores[ind.key] ?? avg);
+          sv.dataset.skillVal = ind.key;
+          sh.appendChild(sv);
+
+          const inp = document.createElement("input");
+          inp.type = "range"; inp.min = "0"; inp.max = "100";
+          inp.value = String(appState.scores[ind.key] ?? avg);
+          inp.dataset.skill = ind.key;
+          inp.addEventListener("input", () => {
+            appState.scores[ind.key] = Number(inp.value);
+            sv.textContent = inp.value;
+            const newAvg = Math.round(meta.indicators.reduce((a, x) => a + Number(appState.scores[x.key]), 0) / meta.indicators.length);
+            slider.value = String(newAvg);
+            badge.textContent = String(newAvg);
+          });
+          row.appendChild(sh); row.appendChild(inp);
+          subList.appendChild(row);
+        });
+
+        card.appendChild(head); card.appendChild(slider); card.appendChild(subList);
+        container.appendChild(card);
+      });
+    }
+
+    function renderRadarChart(containerId, domainScores, classAverage) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const size = 290, cx = 145, cy = 145, radius = 92, n = TALENT_ORDER.length;
+      const shortLabels = ["Academics", "Technical", "Arts", "Sports", "Leadership", "Innovation"];
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+      svg.setAttribute("width", "100%"); svg.setAttribute("height", "270");
+
+      [25, 50, 75, 100].forEach((pct) => {
+        const r = (radius * pct) / 100;
+        const pts = Array.from({ length: n }, (_, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+        });
+        const poly = document.createElementNS(ns, "polygon");
+        poly.setAttribute("points", pts.join(" "));
+        poly.setAttribute("fill", "none"); poly.setAttribute("stroke", "#e2e8f0");
+        svg.appendChild(poly);
+      });
+
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", cx); line.setAttribute("y1", cy);
+        line.setAttribute("x2", cx + radius * Math.cos(a)); line.setAttribute("y2", cy + radius * Math.sin(a));
+        line.setAttribute("stroke", "#cbd5e1");
+        svg.appendChild(line);
+
+        const txt = document.createElementNS(ns, "text");
+        txt.setAttribute("x", cx + (radius + 24) * Math.cos(a));
+        txt.setAttribute("y", cy + (radius + 20) * Math.sin(a));
+        txt.setAttribute("text-anchor", "middle"); txt.setAttribute("dominant-baseline", "middle");
+        txt.setAttribute("font-size", "10.5"); txt.setAttribute("font-weight", "600"); txt.setAttribute("fill", "#334155");
+        txt.textContent = shortLabels[i];
+        svg.appendChild(txt);
+      }
+
+      const makePoly = (map, fill, stroke, dash) => {
+        const pts = TALENT_ORDER.map((d, i) => {
+          const r = (radius * Math.max(0, Math.min(100, Number(map[d] ?? 0)))) / 100;
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
+        });
+        const p = document.createElementNS(ns, "polygon");
+        p.setAttribute("points", pts.join(" "));
+        p.setAttribute("fill", fill); p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", "2");
+        if (dash) p.setAttribute("stroke-dasharray", dash);
+        return p;
+      };
+      svg.appendChild(makePoly(classAverage, "rgba(148,163,184,0.16)", "#94a3b8", "4 3"));
+      svg.appendChild(makePoly(domainScores, "rgba(37,99,235,0.22)", "#2563eb", ""));
+      container.appendChild(svg);
+    }
+
+    function renderPredictionResult(data, toastMsg = "") {
+      document.getElementById("results-empty").classList.add("hidden");
+      document.getElementById("results-content").classList.remove("hidden");
+      document.getElementById("res-reg").textContent = data.student.register_number;
+      document.getElementById("res-class").textContent = data.student.class_name;
+      document.getElementById("res-name").textContent = data.student.name;
+      document.getElementById("res-primary-talent").textContent = data.primary_talent;
+      document.getElementById("res-confidence").textContent = `${data.confidence}% confidence`;
+      document.getElementById("res-primary-score").textContent = `Score: ${data.domain_scores[data.primary_talent]}/100`;
+      document.getElementById("res-secondary-talent").textContent = data.secondary_talent;
+      document.getElementById("res-secondary-note").textContent = `Score: ${data.domain_scores[data.secondary_talent]}/100`;
+      document.getElementById("res-summary").textContent = data.recommendations.summary;
+
+      renderRadarChart("radar-chart-container", data.domain_scores, data.class_average_domains);
+
+      const probBars = document.getElementById("probability-bars");
+      probBars.innerHTML = "";
+      data.probabilities.forEach((item) => {
+        const row = el("div", "prob-row");
+        const top = el("div", "prob-row-top");
+        top.appendChild(el("strong", "", item.talent));
+        top.appendChild(el("span", "muted", `${item.probability}% prob • ${item.domain_score}/100 (${item.percentile}th pct)`));
+        const track = el("div", "prob-track");
+        const fill = el("div", "prob-fill");
+        fill.style.width = `${Math.max(3, item.probability)}%`;
+        fill.style.backgroundColor = item.color;
+        track.appendChild(fill);
+        row.appendChild(top); row.appendChild(track);
+        probBars.appendChild(row);
+      });
+
+      const fillList = (id, arr) => {
+        const ul = document.getElementById(id); ul.innerHTML = "";
+        arr.forEach((x) => { const li = el("li"); li.appendChild(el("span", "", x.label)); li.appendChild(el("strong", "", `${x.score}/100`)); ul.appendChild(li); });
+      };
+      fillList("res-strengths", data.top_strengths);
+      fillList("res-growth", data.growth_areas);
+
+      const fillTags = (id, items) => { const box = document.getElementById(id); box.innerHTML = ""; items.forEach((t) => box.appendChild(el("span", "tag", t))); };
+      fillTags("rec-clubs", data.recommendations.clubs);
+      fillTags("rec-competitions", data.recommendations.competitions);
+      fillTags("rec-careers", data.recommendations.careers);
+
+      const peersGrid = document.getElementById("res-peers");
+      peersGrid.innerHTML = "";
+      data.similar_students.forEach((peer) => {
+        const card = el("div", "peer-card");
+        card.appendChild(el("strong", "", peer.name));
+        card.appendChild(el("small", "", `${peer.register_number} • ${peer.class_name}`));
+        const m = el("div", "small-text", `${peer.primary_talent} (${peer.similarity}% match)`);
+        m.style.marginTop = "4px"; m.style.fontWeight = "600";
+        card.appendChild(m);
+        card.addEventListener("click", () => loadStudentByReg(peer.register_number));
+        peersGrid.appendChild(card);
+      });
+
+      const toast = document.getElementById("save-toast");
+      if (toastMsg) { toast.textContent = toastMsg; toast.classList.remove("hidden"); }
+      else { toast.classList.add("hidden"); }
+    }
+
+    function loadStudentByReg(regNo) {
+      const st = appState.students.find((s) => s.register_number.toLowerCase() === String(regNo).toLowerCase());
+      if (!st) return;
+      document.getElementById("student-name").value = st.name;
+      document.getElementById("student-class").value = st.class_name;
+      document.getElementById("student-reg").value = st.register_number;
+      document.getElementById("student-achievements").value = st.achievements || "";
+      ALL_SKILLS.forEach((k) => (appState.scores[k] = Number(st[k] ?? 60)));
+      renderSliders();
+      const pred = predictStudent(st.name, st.class_name, st.register_number, appState.scores);
+      renderPredictionResult(pred);
+      document.querySelector('.nav-tab[data-tab="predictor"]').click();
+    }
+
+    function renderDirectory() {
+      const q = document.getElementById("dir-search").value.trim().toLowerCase();
+      const clsFilter = document.getElementById("dir-class-filter").value;
+      const talFilter = document.getElementById("dir-talent-filter").value;
+
+      const classes = [...new Set(appState.students.map((s) => s.class_name))].sort();
+      const fillSel = (id, def, items, cur) => {
+        const sel = document.getElementById(id); sel.innerHTML = "";
+        const o0 = document.createElement("option"); o0.value = "all"; o0.textContent = def; sel.appendChild(o0);
+        items.forEach((x) => { const o = document.createElement("option"); o.value = x; o.textContent = x; sel.appendChild(o); });
+        if (cur) sel.value = cur;
+      };
+      fillSel("dir-class-filter", "All Classes", classes, clsFilter);
+      fillSel("dir-talent-filter", "All Talents", TALENT_ORDER, talFilter);
+
+      const lookup = document.getElementById("lookup-reg-select");
+      const prevLookup = lookup.value;
+      lookup.innerHTML = '<option value="">Load existing student from dataset...</option>';
+      appState.students.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.register_number;
+        opt.textContent = `${s.register_number} — ${s.name} (${s.class_name}) [${s.primary_talent}]`;
+        lookup.appendChild(opt);
+      });
+      if (prevLookup) lookup.value = prevLookup;
+
+      const filtered = appState.students.filter((s) => {
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.register_number.toLowerCase().includes(q) || s.class_name.toLowerCase().includes(q);
+        const matchC = clsFilter === "all" || s.class_name === clsFilter;
+        const matchT = talFilter === "all" || s.primary_talent === talFilter;
+        return matchQ && matchC && matchT;
+      });
+
+      document.getElementById("kpi-total-students").textContent = `${appState.students.length} Students`;
+      document.getElementById("dir-count-label").textContent = `${filtered.length} of ${appState.students.length} students`;
+
+      const tbody = document.getElementById("students-tbody");
+      tbody.innerHTML = "";
+      filtered.forEach((s) => {
+        const ds = computeDomainScores(s);
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", s.register_number));
+        const nTd = el("td"); nTd.appendChild(el("strong", "", s.name)); tr.appendChild(nTd);
+        tr.appendChild(el("td", "", s.class_name));
+        TALENT_ORDER.forEach((d) => tr.appendChild(el("td", "", ds[d])));
+        const bTd = el("td");
+        const badge = el("span", "talent-badge", s.primary_talent);
+        const meta = TALENT_CATALOG[s.primary_talent];
+        if (meta) { badge.style.color = meta.color; badge.style.backgroundColor = meta.bg_soft; }
+        bTd.appendChild(badge); tr.appendChild(bTd);
+        const aTd = el("td");
+        const btn = el("button", "btn btn-ghost btn-sm", "Predict / Inspect");
+        btn.type = "button"; btn.addEventListener("click", () => loadStudentByReg(s.register_number));
+        aTd.appendChild(btn); tr.appendChild(aTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderDatasetsExplorer() {
+      const pills = document.getElementById("domain-selector-pills");
+      pills.innerHTML = "";
+      TALENT_ORDER.forEach((d) => {
+        const meta = TALENT_CATALOG[d];
+        const count = appState.students.filter((s) => s.primary_talent === d).length;
+        const btn = el("button", `domain-pill-btn ${d === appState.activeDatasetDomain ? "active" : ""}`);
+        btn.type = "button";
+        const sw = el("span", "domain-swatch"); sw.style.backgroundColor = meta.color;
+        btn.appendChild(sw); btn.appendChild(el("span", "", `${d} (${count})`));
+        btn.addEventListener("click", () => { appState.activeDatasetDomain = d; renderDatasetsExplorer(); });
+        pills.appendChild(btn);
+      });
+
+      const active = appState.activeDatasetDomain;
+      const meta = TALENT_CATALOG[active];
+      const scores = appState.students.map((s) => ({ student: s, score: computeDomainScores(s)[active] }));
+      const mean = Math.round((scores.reduce((a, x) => a + x.score, 0) / scores.length) * 10) / 10;
+      const max = Math.max(...scores.map((x) => x.score));
+      const pCount = appState.students.filter((s) => s.primary_talent === active).length;
+      const top = [...scores].sort((a, b) => b.score - a.score).slice(0, 8);
+
+      const grid = document.getElementById("domain-detail-view");
+      grid.innerHTML = "";
+      const infoCard = el("div", "card");
+      infoCard.appendChild(el("h2", "", `${active} Dataset`));
+      infoCard.appendChild(el("p", "muted", meta.description));
+
+      const statsRow = el("div", "stats-row");
+      [["Primary Talent Students", pCount], ["Dataset Mean Score", `${mean}/100`], ["Highest Score", `${max}/100`]].forEach(([l, v]) => {
+        const t = el("div", "stat-tile"); t.appendChild(el("span", "", l)); t.appendChild(el("strong", "", v)); statsRow.appendChild(t);
+      });
+      infoCard.appendChild(statsRow);
+      infoCard.appendChild(el("h4", "", "Evaluated Indicators in Dataset"));
+      const ul = el("ul", "pill-list");
+      meta.indicators.forEach((ind) => { const li = el("li"); li.appendChild(el("span", "", ind.label)); li.appendChild(el("code", "", ind.key)); ul.appendChild(li); });
+      infoCard.appendChild(ul);
+
+      const pw = el("div", "recommendations-box"); pw.style.marginTop = "14px";
+      pw.appendChild(el("h4", "", "Clubs, Competitions & Careers"));
+      const tg = el("div", "tag-group");
+      [...meta.clubs.slice(0, 2), ...meta.competitions.slice(0, 2), ...meta.careers.slice(0, 3)].forEach((x) => tg.appendChild(el("span", "tag", x)));
+      pw.appendChild(tg); infoCard.appendChild(pw);
+
+      const tCard = el("div", "card");
+      tCard.appendChild(el("h2", "", `Top Students in ${active}`));
+      const scroll = el("div", "table-scroll");
+      const tbl = el("table", "data-table");
+      tbl.innerHTML = "<thead><tr><th>Register No.</th><th>Name</th><th>Class</th><th>Domain Score</th><th>Achievement</th><th>Inspect</th></tr></thead>";
+      const tb = document.createElement("tbody");
+      top.forEach(({ student: p, score }) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", p.register_number));
+        const nTd = el("td"); nTd.appendChild(el("strong", "", p.name)); tr.appendChild(nTd);
+        tr.appendChild(el("td", "", p.class_name));
+        const sTd = el("td"); sTd.appendChild(el("strong", "", `${score}/100`)); tr.appendChild(sTd);
+        tr.appendChild(el("td", "", p.achievements || ""));
+        const aTd = el("td");
+        const b = el("button", "btn btn-ghost btn-sm", "Load");
+        b.type = "button"; b.addEventListener("click", () => loadStudentByReg(p.register_number));
+        aTd.appendChild(b); tr.appendChild(aTd);
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb); scroll.appendChild(tbl); tCard.appendChild(scroll);
+      grid.appendChild(infoCard); grid.appendChild(tCard);
+    }
+
+    function renderModelInsights() {
+      document.getElementById("kpi-cv-acc").textContent = `${appState.model.trainAcc}% Fit`;
+      const box = document.getElementById("model-insights-container");
+      box.innerHTML = "";
+      box.appendChild(el("p", "summary-callout", "Engine: L2-Regularized Multinomial Softmax Logistic Regression + Cosine Similarity Peer Matching (Live Browser Runtime)"));
+      const stats = el("div", "model-stat-grid");
+      [["Training Fit", `${appState.model.trainAcc}%`], ["Student Records", appState.students.length], ["Skill Features", `${ALL_SKILLS.length} Metrics`]].forEach(([l, v]) => {
+        const t = el("div", "stat-tile"); t.appendChild(el("span", "", l)); t.appendChild(el("strong", "", v)); stats.appendChild(t);
+      });
+      box.appendChild(stats);
+      box.appendChild(el("h4", "", "Dataset Talent Distribution"));
+      const bars = el("div", "prob-bars");
+      const counts = TALENT_ORDER.map((d) => ({ d, c: appState.students.filter((s) => s.primary_talent === d).length, color: TALENT_CATALOG[d].color }));
+      const maxC = Math.max(1, ...counts.map((x) => x.c));
+      counts.forEach((x) => {
+        const row = el("div");
+        const top = el("div", "prob-row-top"); top.appendChild(el("strong", "", x.d)); top.appendChild(el("span", "muted", `${x.c} students`));
+        const trk = el("div", "prob-track"); const fl = el("div", "prob-fill");
+        fl.style.width = `${(x.c / maxC) * 100}%`; fl.style.backgroundColor = x.color;
+        trk.appendChild(fl); row.appendChild(top); row.appendChild(trk); bars.appendChild(row);
+      });
+      box.appendChild(bars);
+    }
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      const headers = lines[0].split(",").map((h) => h.trim());
+      return lines.slice(1).map((line) => {
+        const vals = line.split(",").map((v) => v.trim());
+        const obj = {};
+        headers.forEach((h, i) => (obj[h] = vals[i] ?? ""));
+        return obj;
+      });
+    }
+
+    function exportStudentsCsv(rows, filename) {
+      const cols = ["register_number", "name", "class_name", ...ALL_SKILLS, "primary_talent", "secondary_talent", "achievements"];
+      const lines = [cols.join(",")].concat(rows.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(",")));
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleSubmit(saveRecord) {
+      const err = document.getElementById("form-error");
+      err.classList.add("hidden");
+      const name = document.getElementById("student-name").value.trim();
+      const className = document.getElementById("student-class").value.trim();
+      const regNo = document.getElementById("student-reg").value.trim();
+      const achievements = document.getElementById("student-achievements").value.trim();
+      if (!name || !className || !regNo) {
+        err.textContent = "Please fill in Student Name, Class / Grade, and Register Number.";
+        err.classList.remove("hidden");
+        return;
+      }
+      const pred = predictStudent(name, className, regNo, appState.scores);
+      let msg = "";
+      if (saveRecord) {
+        const newRec = {
+          register_number: regNo,
+          name,
+          class_name: className,
+          ...Object.fromEntries(ALL_SKILLS.map((k) => [k, Math.round(appState.scores[k])])),
+          primary_talent: pred.primary_talent,
+          secondary_talent: pred.secondary_talent,
+          achievements: achievements || `Predicted ${pred.primary_talent} Talent Track`,
+        };
+        const idx = appState.students.findIndex((s) => s.register_number.toLowerCase() === regNo.toLowerCase());
+        if (idx >= 0) appState.students[idx] = newRec;
+        else appState.students.push(newRec);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.students)); } catch (_) {}
+        appState.model = trainModel(appState.students);
+        renderDirectory(); renderDatasetsExplorer(); renderModelInsights();
+        msg = `Saved ${name} (${regNo}) to browser dataset (Total: ${appState.students.length} students) and retrained ML model.`;
+      }
+      renderPredictionResult(pred, msg);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      appState.students = loadStudentsData();
+      appState.model = trainModel(appState.students);
+      initDefaultScores(60);
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${t}`));
+        });
+      });
+
+      document.getElementById("toggle-detailed-skills").addEventListener("change", renderSliders);
+      document.getElementById("predict-form").addEventListener("submit", (e) => { e.preventDefault(); handleSubmit(false); });
+      document.getElementById("btn-save-predict").addEventListener("click", () => handleSubmit(true));
+      document.getElementById("btn-load-student").addEventListener("click", () => loadStudentByReg(document.getElementById("lookup-reg-select").value));
+      document.getElementById("btn-print-report").addEventListener("click", () => window.print());
+      document.getElementById("btn-export-all-csv").addEventListener("click", () => exportStudentsCsv(appState.students, "student_talents_dataset.csv"));
+
+      document.getElementById("btn-sample-tech").addEventListener("click", () => {
+        document.getElementById("student-name").value = "Kiran Deshpande";
+        document.getElementById("student-class").value = "Grade 11-A";
+        document.getElementById("student-reg").value = "REG-2026-101";
+        document.getElementById("student-achievements").value = "Autonomous weather station & Python web app";
+        const m = { "Academics": 82, "Technical Skills": 95, "Arts & Creative": 52, "Sports & Athletics": 60, "Leadership & Communication": 71, "Innovation & Strategy": 84 };
+        TALENT_ORDER.forEach((d) => TALENT_CATALOG[d].indicators.forEach((i) => (appState.scores[i.key] = m[d])));
+        renderSliders(); handleSubmit(false);
+      });
+      document.getElementById("btn-sample-arts").addEventListener("click", () => {
+        document.getElementById("student-name").value = "Tara Menon";
+        document.getElementById("student-class").value = "Grade 10-B";
+        document.getElementById("student-reg").value = "REG-2026-102";
+        document.getElementById("student-achievements").value = "Regional classical music finalist & illustrator";
+        const m = { "Academics": 72, "Technical Skills": 54, "Arts & Creative": 94, "Sports & Athletics": 58, "Leadership & Communication": 80, "Innovation & Strategy": 66 };
+        TALENT_ORDER.forEach((d) => TALENT_CATALOG[d].indicators.forEach((i) => (appState.scores[i.key] = m[d])));
+        renderSliders(); handleSubmit(false);
+      });
+      document.getElementById("btn-reset-form").addEventListener("click", () => {
+        ["student-name", "student-class", "student-reg", "student-achievements"].forEach((id) => (document.getElementById(id).value = ""));
+        initDefaultScores(60); renderSliders();
+      });
+
+      ["dir-search", "dir-class-filter", "dir-talent-filter"].forEach((id) =>
+        document.getElementById(id).addEventListener(id === "dir-search" ? "input" : "change", renderDirectory)
+      );
+
+      document.getElementById("btn-download-template").addEventListener("click", () => {
+        const csv = [
+          "register_number,name,class_name,Academics,Technical Skills,Arts & Creative,Sports & Athletics,Leadership & Communication,Innovation & Strategy",
+          "REG-2026-901,Aarav Sen,Grade 10-A,92,86,58,64,74,78",
+          "REG-2026-902,Meera Das,Grade 11-B,70,55,94,61,80,72",
+          "REG-2026-903,Rohan Nair,Grade 9-A,66,72,54,95,78,68",
+        ].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "batch_students_template.csv"; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("batch-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("batch-error"); err.classList.add("hidden");
+        const f = document.getElementById("batch-csv-input").files?.[0];
+        if (!f) { err.textContent = "Please choose a CSV file first."; err.classList.remove("hidden"); return; }
+        const rows = parseCsv(await f.text());
+        appState.batchPredictions = rows.map((r, i) => {
+          const sc = {};
+          TALENT_ORDER.forEach((d) => TALENT_CATALOG[d].indicators.forEach((ind) => {
+            sc[ind.key] = Number(r[ind.key] ?? r[d] ?? 55);
+          }));
+          return predictStudent(r.name || `Student ${i + 1}`, r.class_name || r.class || "Unassigned", r.register_number || `BATCH-${i + 1}`, sc);
+        });
+        document.getElementById("batch-results-wrap").classList.remove("hidden");
+        document.getElementById("batch-count-msg").textContent = `${appState.batchPredictions.length} student predictions generated`;
+        const tb = document.getElementById("batch-tbody"); tb.innerHTML = "";
+        appState.batchPredictions.forEach((p) => {
+          const tr = document.createElement("tr");
+          [p.student.register_number, p.student.name, p.student.class_name, p.primary_talent, `${p.confidence}%`, p.secondary_talent].forEach((v) => tr.appendChild(el("td", "", v)));
+          tb.appendChild(tr);
+        });
+      });
+
+      document.getElementById("btn-export-batch").addEventListener("click", () => {
+        if (!appState.batchPredictions.length) return;
+        const lines = ["register_number,name,class_name,primary_talent,confidence,secondary_talent"].concat(
+          appState.batchPredictions.map((p) => [p.student.register_number, p.student.name, p.student.class_name, p.primary_talent, p.confidence, p.secondary_talent].join(","))
+        );
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "batch_talent_predictions.csv"; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderSliders(); renderDirectory(); renderDatasetsExplorer(); renderModelInsights();
+      if (appState.students.length) loadStudentByReg(appState.students[0].register_number);
+    });
+  </script>
+</body>
+</html>
